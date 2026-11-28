@@ -1,0 +1,6 @@
+# Native build output
+native/storage/build/
+native/storage/build-xbps/
+
+# Local development checkpoints
+Main.qml.before-*

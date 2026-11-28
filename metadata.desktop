@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=Viron Emerald Glass
+Description=Viron OS login theme: responsive three-panel Emerald Glass interface with live clock, system information, user and session selection
+Author=Cossenic
+Copyright=Cossenic
+License=GPL-3.0-or-later
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/Cossenic/viron-emerald-sddm
+Screenshot=preview.jpg
+MainScript=Main.qml
+ConfigFile=theme.conf
