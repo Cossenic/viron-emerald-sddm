@@ -7,10 +7,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-find_package(Qt5 5.15 REQUIRED COMPONENTS Core Qml)
+find_package(Qt6 6.0 REQUIRED COMPONENTS Core Qml)
 
-set(QT5_QML_INSTALL_DIR "/usr/lib/qt5/qml"
-    CACHE PATH "Qt 5 QML import directory")
+set(QT_QML_INSTALL_DIR "/usr/lib/qt6/qml"
+    CACHE PATH "Qt 6 QML import directory")
 
 set(QML_MODULE_DIR "${CMAKE_BINARY_DIR}/qml/Viron/Storage")
 
@@ -23,8 +23,8 @@ add_library(vironstorageplugin MODULE
 )
 
 target_link_libraries(vironstorageplugin PRIVATE
-    Qt5::Core
-    Qt5::Qml
+    Qt6::Core
+    Qt6::Qml
 )
 
 set_target_properties(vironstorageplugin PROPERTIES
@@ -46,16 +46,16 @@ add_executable(viron-storage-test
 )
 
 target_link_libraries(viron-storage-test PRIVATE
-    Qt5::Core
-    Qt5::Qml
+    Qt6::Core
+    Qt6::Qml
 )
 
 install(
     TARGETS vironstorageplugin
-    LIBRARY DESTINATION "${QT5_QML_INSTALL_DIR}/Viron/Storage"
+    LIBRARY DESTINATION "${QT_QML_INSTALL_DIR}/Viron/Storage"
 )
 
 install(
     FILES qml/Viron/Storage/qmldir
-    DESTINATION "${QT5_QML_INSTALL_DIR}/Viron/Storage"
+    DESTINATION "${QT_QML_INSTALL_DIR}/Viron/Storage"
 )

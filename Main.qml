@@ -109,6 +109,7 @@ Item {
     property string statusText: ""
     property string statusKind: ""
     property bool exiting: false
+    property real exitOverlayOpacity: 0
     readonly property bool capsOn: typeof keyboard !== "undefined" && keyboard.capsLock === true
     readonly property bool hasSession: sessionSelector.count > 0
 
@@ -152,7 +153,8 @@ Item {
         }
         function onLoginSucceeded() {
             root.setStatus("info", "Welcome")
-            root.exiting = true
+            panelEntrance.stop()
+            panelExit.start()
         }
     }
 
@@ -230,6 +232,64 @@ Item {
                 duration: 420
                 easing.type: Easing.OutQuad
             }
+        }
+    }
+
+    // Exit choreography: reverse the existing entrance sequence.
+    SequentialAnimation {
+        id: panelExit
+
+        // Phase 1: retract both side panels behind authentication.
+        ParallelAnimation {
+            NumberAnimation {
+                target: root
+                property: "sideProgress"
+                to: 0
+                duration: 160
+                easing.type: Easing.InOutCubic
+            }
+
+            NumberAnimation {
+                target: root
+                property: "sideOpacity"
+                to: 0
+                duration: 160
+                easing.type: Easing.InOutQuad
+            }
+        }
+
+        // Phase 2: retreat the central authentication panel.
+        ParallelAnimation {
+            NumberAnimation {
+                target: root
+                property: "centerScale"
+                to: 0.035
+                duration: 190
+                easing.type: Easing.InOutCubic
+            }
+
+            NumberAnimation {
+                target: root
+                property: "centerOpacity"
+                to: 0
+                duration: 190
+                easing.type: Easing.InOutQuad
+            }
+        }
+
+        // Phase 3: final dark transition.
+        NumberAnimation {
+            target: root
+            property: "exitOverlayOpacity"
+            to: 1
+            duration: 100
+            easing.type: Easing.InOutQuad
+        }
+
+        // Notify the daemon only after the complete 450ms choreography.
+        onFinished: {
+            if (primaryScreen)
+                sddm.exitAnimationFinished()
         }
     }
 
@@ -558,9 +618,8 @@ Item {
         anchors.fill: parent
         z: 200
         color: "#020b09"
-        opacity: root.exiting ? 1 : 0
+        opacity: root.exitOverlayOpacity
         visible: opacity > 0
-        Behavior on opacity { NumberAnimation { duration: 450; easing.type: Easing.InOutQuad } }
     }
 
     Component.onCompleted: {

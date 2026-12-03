@@ -28,15 +28,24 @@ Item {
 
         Column {
             anchors.verticalCenter: parent.verticalCenter
+            width: Math.max(titleText.implicitWidth, taglineText.implicitWidth)
             spacing: theme ? theme.s(3) : 3
+
             Text {
+                id: titleText
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
                 text: "Viron OS"
                 color: theme ? theme.textPrimary : "white"
                 font.pixelSize: theme ? theme.fontTitle : 26
                 font.weight: Font.DemiBold
             }
+
             Text {
+                id: taglineText
+                width: parent.width
                 visible: brand.showTagline
+                horizontalAlignment: Text.AlignHCenter
                 text: "THE SECURE CHOICE FOR ENTERPRISE POWER"
                 color: theme ? theme.textSecondary : "white"
                 font.pixelSize: theme ? theme.fontCaption : 11
